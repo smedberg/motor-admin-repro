@@ -1,0 +1,11 @@
+rails new motor-admin-repro
+bin/rails generate model Customer name:string
+bin/rails generate model Order customer:references
+bin/rails generate model LineItem Order:references quantity:integer unit_price:decimal
+bin/rails db:migrate
+bin/rails runner "Customer.create(name: 'test customer')"
+bin/rails runner "Order.create(customer: Customer.first)"
+bin/rails runner "LineItem.create(Order: Order.first, quantity: 2, unit_price: 100)"
+bundle add motor-admin && bin/rails motor:install
+bin/rails db:migrate
+bin/rails server

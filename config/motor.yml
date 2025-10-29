@@ -1,0 +1,29 @@
+---
+engine_version: 0.4.37
+file_version: 2025-10-29 22:07:13.755197000 -07:00
+resources:
+- name: customer
+  preferences:
+    custom_sql: |-
+      SELECT cs.*, sum(li.quantity * li.unit_price) as lifetime_value FROM customers as cs
+      LEFT JOIN orders as od ON od.customer_id = cs.id
+      LEFT JOIN line_items as li on li.order_id = od.id
+      GROUP BY cs.id
+  updated_at: 2025-10-29 22:07:13.755197000 +00:00
+configs:
+- key: header.links
+  value:
+  - name: "⭐ Star on GitHub"
+    path: https://github.com/motor-admin/motor-admin-rails
+  updated_at: 2025-10-29 22:04:33.897254000 +00:00
+queries: []
+dashboards: []
+forms: []
+alerts: []
+api_configs:
+- id: 1
+  name: origin
+  url: "/"
+  preferences: {}
+  description:
+  updated_at: 2025-10-29 22:04:33.938139000 +00:00
