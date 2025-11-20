@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2025_10_29_220353) do
+ActiveRecord::Schema[7.1].define(version: 2025_11_20_164307) do
   create_table "customers", force: :cascade do |t|
     t.string "name"
     t.datetime "created_at", null: false
@@ -20,7 +20,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_10_29_220353) do
   create_table "line_items", force: :cascade do |t|
     t.integer "Order_id", null: false
     t.integer "quantity"
-    t.decimal "unit_price"
+    t.integer "unit_price"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["Order_id"], name: "index_line_items_on_Order_id"
