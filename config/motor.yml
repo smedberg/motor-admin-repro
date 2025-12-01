@@ -1,15 +1,26 @@
 ---
 engine_version: 0.4.37
-file_version: 2025-10-29 22:07:13.755197000 -07:00
+file_version: 2025-11-20 16:16:08.466473000 -08:00
 resources:
 - name: customer
   preferences:
     custom_sql: |-
       SELECT cs.*, sum(li.quantity * li.unit_price) as lifetime_value FROM customers as cs
       LEFT JOIN orders as od ON od.customer_id = cs.id
-      LEFT JOIN line_items as li on li.order_id = od.id
+      LEFT JOIN line_items as li ON od.id = li.order_id
       GROUP BY cs.id
-  updated_at: 2025-10-29 22:07:13.755197000 +00:00
+    columns:
+    - name: lifetime_value
+      display_name: Lifetime value
+      column_type: currency
+      access_type: read_only
+      virtual: false
+      format:
+        currency: USD
+        currency_base: cents
+      validators: []
+      description: ''
+  updated_at: 2025-11-20 16:16:08.466473000 +00:00
 configs:
 - key: header.links
   value:

@@ -8,4 +8,11 @@ bin/rails runner "Order.create(customer: Customer.first)"
 bin/rails runner "LineItem.create(Order: Order.first, quantity: 2, unit_price: 100)"
 bundle add motor-admin && bin/rails motor:install
 bin/rails db:migrate
+Create app/models/motor/ability.rb file
 bin/rails server
+
+Set query to:
+SELECT cs.*, sum(li.quantity * li.unit_price) as lifetime_value FROM customers as cs
+LEFT JOIN orders as od ON od.customer_id = cs.id
+LEFT JOIN line_items as li on li.order_id = od.id
+GROUP BY cs.id
